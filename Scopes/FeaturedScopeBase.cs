@@ -22,7 +22,7 @@ namespace ZE.FeaturedScopes
             }
 
 
-            FeatureModulesList = Parent.Container.Resolve<FeaturesModulesList>().Modules;
+            FeatureModulesList = ResolveFeatureModules();
             BindInstallers(builder);
             builder.RegisterBuildCallback(container =>
             {
@@ -63,6 +63,8 @@ namespace ZE.FeaturedScopes
         protected abstract void Install(FeatureInstallerType installer, IContainerBuilder containerBuilder);
         protected abstract void FeatureInitialize(FeatureInitializerType initializer, IObjectResolver resolver);
         protected abstract void FeaturePostInitialize(FeaturePostInitializerType postInitializer, IObjectResolver resolver);
+
+        protected virtual IReadOnlyList<IFeatureModule> ResolveFeatureModules() => Parent.Container.Resolve<FeaturesModulesList>().Modules;
     }
 }
 

@@ -33,5 +33,7 @@ namespace ZE.FeaturedScopes
 
         protected override void Install(IAppFeatureScopeInstaller installer, IContainerBuilder containerBuilder) =>
             installer.AppScopeInstall(containerBuilder);
+
+        protected override IReadOnlyList<IFeatureModule> ResolveFeatureModules() => _modulesList.Modules;
     }
 }
