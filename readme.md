@@ -19,6 +19,7 @@ https://github.com/ZapilinEntertainment/ZE.FeaturedScopes.git#main
  - создаем scriptable object FeaturesModulesList
  - добавляем на стартовую сцену AppScope, указываем в нем FeaturesModulesList
  -  Создайте управляющий модуль, внесите его в список FeaturesModulesList первым. Теперь вы можете реализовать на нем IAppFeatureInitializer и ISessionFeatureInitializer чтобы создавать объекты логики, которые будут резолвить SessionAsyncEntryPoint / SсeneAsyncEntryPoint и вызывать на них StartAsync, либо просто в модуле биндить свои IAsyncEntryPoints как BindEntryPoint и исполнять уже в них.
+ - модулям нужен атрибут [Serializable]
  
  ## Добавляем фичи
  - создаем класс, добавляем на него интерфейс IFeatureModule и необходимые функциональные интерфейсы
@@ -63,4 +64,5 @@ https://github.com/ZapilinEntertainment/Utils.git#main
  
  # Дополнительно
  - используйте SCOPES_LOG чтобы видеть сообщения о сборке скоупов
- - SceneScope может создаваться динамически, если вы не добавляете его в сцену. Добавляйте scene scope объектом чтобы внедрять зависимости в указанные в auto-inject объекты. Не забудьте снять галочку auto-run.
+ - SceneScope может создаваться динамически, если вы не добавляете его в сцену. Добавляйте scene scope объектом чтобы внедрять зависимости в указанные в auto-inject объекты. Не забудьте снять галочку auto-run. Также должен быть корректно указан parent (app scope)
+ - наследование компонента от ScopeConfigurationComponent и указание его в нужном скоупе позволит вызывать метод сборки контейнера на mono-behaviour объекте

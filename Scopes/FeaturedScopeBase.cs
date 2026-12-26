@@ -1,3 +1,4 @@
+using UnityEngine;
 using System.Collections.Generic;
 using VContainer;
 using VContainer.Unity;
@@ -5,15 +6,23 @@ using VContainer.Unity;
 namespace ZE.FeaturedScopes
 {
     public abstract class FeaturedScopeBase<FeatureInstallerType, FeatureInitializerType, FeaturePostInitializerType> : LifetimeScope
-            where FeatureInstallerType : IFeatureInstaller
-            where FeatureInitializerType : IFeatureInitializer
-            where FeaturePostInitializerType : IFeaturePostInitializer
+        where FeatureInstallerType : IFeatureInstaller
+        where FeatureInitializerType : IFeatureInitializer
+        where FeaturePostInitializerType : IFeaturePostInitializer
     {
+        [SerializeField] private ScopeConfigurationComponent[] _autoRegisterMonoBehaviours;
         protected IReadOnlyList<IFeatureModule> FeatureModulesList { get; private set; }
 
         protected override void Configure(IContainerBuilder builder)
         {
-            FeatureModulesList = ResolveModulesList();
+            if (_autoRegisterMonoBehaviours != null)
+            {
+                foreach (var configData in _autoRegisterMonoBehaviours)
+                    configData.OnConfigure(builder);
+            }
+
+
+            FeatureModulesList = Parent.Container.Resolve<FeaturesModulesList>().Modules;
             BindInstallers(builder);
             builder.RegisterBuildCallback(container =>
             {
@@ -22,9 +31,6 @@ namespace ZE.FeaturedScopes
             }
             );
         }
-
-        protected virtual IReadOnlyList<IFeatureModule> ResolveModulesList() => 
-            Parent.Container.Resolve<FeaturesModulesList>().Modules;
 
 
         private void BindInstallers(IContainerBuilder builder)
@@ -59,3 +65,5 @@ namespace ZE.FeaturedScopes
         protected abstract void FeaturePostInitialize(FeaturePostInitializerType postInitializer, IObjectResolver resolver);
     }
 }
+
+
